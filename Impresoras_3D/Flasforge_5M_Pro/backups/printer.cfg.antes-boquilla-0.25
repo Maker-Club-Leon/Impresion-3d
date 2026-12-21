@@ -1,0 +1,106 @@
+[include printer.base.cfg]
+[include ./mod/config/stock.cfg]
+
+[extruder]
+step_pin: eboard:PB14
+dir_pin: !eboard:PB15
+enable_pin: !eboard:PB12
+microsteps: 16
+rotation_distance: 4.7
+nozzle_diameter: 0.400
+filament_diameter: 1.750
+heater_pin: eboard:PA8
+sensor_type: Generic 3950
+sensor_pin: eboard:PA0
+#control: pid
+#pid_Kp: 20.109
+#pid_Ki: 1.943
+#pid_Kd: 52.031
+min_temp: -100
+max_temp: 350
+min_extrude_temp: 100
+pressure_advance:0.035
+pressure_advance_smooth_time: 0.040
+max_extrude_only_distance:1500.00
+max_extrude_cross_section:1000
+
+[verify_heater extruder]
+max_error: 290
+check_gain_time:200
+hysteresis: 10
+heating_gain: 10
+
+[tmc2209 extruder]
+uart_pin: eboard:PB10
+interpolate:True
+run_current: 0.8
+hold_current:0.8
+sense_resistor:0.10
+#stealthchop_threshold: 999999
+
+[input_shaper]
+#shaper_type_x: mzv
+#shaper_freq_x: 47.4
+#shaper_type_y: mzv
+#shaper_freq_y: 46.2
+
+# Save Mesh Data #
+
+
+[heater_bed]
+heater_pin: PB9
+sensor_type: Generic 3950
+sensor_pin: PC3
+pullup_resistor: 4700
+control: pid
+pid_Kp: 32.79
+pid_Ki: 4.970
+pid_Kd: 54.118
+min_temp: -100
+max_temp: 130
+
+
+[led chamber_light]
+white_pin: PA8
+hardware_pwm: False
+cycle_time: 0.002
+
+[skew_correction]
+
+
+#!#!# <---------------------- DEFERRED_INCLUDES ---------------------->
+[include ./mod/tuning.cfg]
+
+#*# <---------------------- SAVE_CONFIG ---------------------->
+#*# DO NOT EDIT THIS BLOCK OR BELOW. The contents are auto-generated.
+#*#
+#*# [bed_mesh MESH_DATA]
+#*# version = 1
+#*# points =
+#*# 	  0.191525, 0.272572, 0.293769, 0.275066, 0.177809
+#*# 	  0.194019, 0.220203, 0.260103, 0.231425, 0.131675
+#*# 	  0.267584, 0.290028, 0.298756, 0.265091, 0.135416
+#*# 	  0.328681, 0.367334, 0.336163, 0.280053, 0.147884
+#*# 	  0.474566, 0.418456, 0.403494, 0.312472, 0.211475
+#*# x_count = 5
+#*# y_count = 5
+#*# mesh_x_pps = 3
+#*# mesh_y_pps = 3
+#*# algo = bicubic
+#*# tension = 0.20000000000000001
+#*# min_x = -105.0
+#*# max_x = 105.0
+#*# min_y = -105.0
+#*# max_y = 105.0
+#*#
+#*# [input_shaper]
+#*# shaper_type_x = ei
+#*# shaper_freq_x = 50.2
+#*# shaper_type_y = mzv
+#*# shaper_freq_y = 49.2
+#*#
+#*# [extruder]
+#*# control = pid
+#*# pid_kp = 41.316
+#*# pid_ki = 6.260
+#*# pid_kd = 68.172
