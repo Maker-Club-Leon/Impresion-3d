@@ -53,11 +53,20 @@ Para restaurar un fichero: súbelo desde Mainsail → Machine (editor de config)
 4. Malla nueva: `AUTO_FULL_BED_LEVEL EXTRUDER_TEMP=220 BED_TEMP=60 PROFILE=auto` y `SAVE_CONFIG` (o imprimir con `FORCE_LEVELING=1`). Como la cama se palpa con la propia boquilla, la malla absorbe la diferencia de longitud entre boquillas.
 5. En Orca, el perfil de impresora del diámetro correcto.
 
-## Pendiente
+## Estado al cierre (2026-12-21)
 
-1. Z-offset con la boquilla 0,6 (`load_zoffset=1`).
-2. Volver a probar la boquilla 0,4.
-3. Perfiles de Orca por boquilla.
-4. Calibración mecánica: tornillos de la cama, rotation_distance del extrusor, dimensiones X/Y/Z, skew.
-5. Calibración por filamento: temperatura, flujo, pressure advance, velocidad volumétrica, retracción.
-6. Restringir `trusted_clients` de Moonraker a la red local.
+- Montada la boquilla **0,4** con su PID y `nozzle_diameter: 0.400`.
+- La malla `auto` guardada es la de la boquilla **0,6**: rehacerla con la 0,4 antes de imprimir.
+- Pantalla Guppy, Mainsail por defecto, cámara activada.
+
+## Pendiente (siguiente sesión)
+
+1. Malla `auto` con la boquilla 0,4.
+2. Z-offset: cuadrado de una capa, ajuste en vivo desde Mainsail y `load_zoffset=1`.
+3. Opcional: comando `BOQUILLA D=…` que cambie diámetro y PID automáticamente.
+4. Perfiles de Orca por boquilla (0,25 / 0,4 / 0,6).
+5. Calibración mecánica: tornillos de la cama (desnivel 0,345 mm), rotation_distance del extrusor, dimensiones X/Y/Z, skew.
+6. Calibración por filamento: temperatura, flujo, pressure advance, velocidad volumétrica, retracción.
+7. Restringir `trusted_clients` de Moonraker a la red local.
+8. Reservar en el router la IP 192.168.10.104 para la MAC `48:8f:4c:d8:20:b2`.
+9. Reponer o vigilar la boquilla 0,4 (calentador justo).
