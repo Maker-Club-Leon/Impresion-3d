@@ -34,6 +34,7 @@ Para restaurar un fichero: súbelo desde Mainsail → Machine (editor de config)
 - **Brillo**: 100 % en uso, 30 % en reposo (`backlight`, `backlight_eco`).
 - **Cámara de Forge-X activada** (`camera = 1`), 640x480 a 15 fps (`mod_data/camera.conf`). La de serie dependía de la pantalla Stock.
 - **Boquilla 0,6**: pasa la prueba a 240 °C con ventilador al 100 %. PID: Kp 30.812, Ki 3.950, Kd 60.083. `nozzle_diameter: 0.600`.
+- **Boquilla 0,4 recolocada**: segunda prueba a 240 °C con ventilador pasa (baja a 234 °C y recupera). PID guardado: Kp 49.906, Ki 5.119, Kd 121.645. Es la más débil de las tres: vigilar con PETG.
 - **Malla `auto` con boquilla 0,6** a 60 °C: 5x5, desnivel 0,345 mm, repetibilidad entre muestras < 0,01 mm. La cama está más alta hacia un lado → mejorar con BED_LEVEL_SCREWS_TUNE.
 
 ### PID por boquilla (cada boquilla lleva su calentador)
@@ -41,10 +42,16 @@ Para restaurar un fichero: súbelo desde Mainsail → Machine (editor de config)
 | Boquilla | Estado | Kp | Ki | Kd |
 |---|---|---|---|---|
 | 0,25 | OK | 35.846 | 6.289 | 51.080 |
-| 0,4 | Calentador defectuoso (no aguanta 240 °C con ventilador) | — | — | — |
-| 0,6 | OK (en uso) | 30.812 | 3.950 | 60.083 |
+| 0,4 | Justa (en uso). 1.ª prueba falló (212 °C); 2.ª pasó tras recolocarla, bajando a 234 °C | 49.906 | 5.119 | 121.645 |
+| 0,6 | OK | 30.812 | 3.950 | 60.083 |
 
-Al cambiar de boquilla: actualizar `nozzle_diameter` y el PID en `printer.cfg`, hacer malla `auto` y revisar Z-offset.
+### Cambiar de boquilla
+
+1. Con la impresora fría y parada, cambiar la boquilla (el calentador y el termistor van dentro de ella).
+2. En `printer.cfg`: poner `nozzle_diameter` y, en el bloque `#*#` del final, `pid_kp`, `pid_ki` y `pid_kd` con los valores de la tabla.
+3. `FIRMWARE_RESTART`.
+4. Malla nueva: `AUTO_FULL_BED_LEVEL EXTRUDER_TEMP=220 BED_TEMP=60 PROFILE=auto` y `SAVE_CONFIG` (o imprimir con `FORCE_LEVELING=1`). Como la cama se palpa con la propia boquilla, la malla absorbe la diferencia de longitud entre boquillas.
+5. En Orca, el perfil de impresora del diámetro correcto.
 
 ## Pendiente
 
