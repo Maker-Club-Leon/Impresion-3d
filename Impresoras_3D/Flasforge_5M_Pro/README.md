@@ -30,11 +30,27 @@ Para restaurar un fichero: súbelo desde Mainsail → Machine (editor de config)
 - **Mainsail por defecto**: `mod_data/web.conf` → `CLIENT=mainsail` (se aplica al reiniciar).
 - **Borrado** `firmwareExe.core` (volcado de 800 MB de un fallo del programa de Flashforge) de `/data/logFiles`. Copia guardada fuera del repo (no cabe en GitHub).
 
+- **Pantalla Guppy** (`display = 'GUPPY'`). El software de Flashforge ya no arranca: RAM libre de ~27 MB a ~41-48 MB. Archivos por Moonraker/Mainsail; malla con perfil `auto`.
+- **Brillo**: 100 % en uso, 30 % en reposo (`backlight`, `backlight_eco`).
+- **Cámara de Forge-X activada** (`camera = 1`), 640x480 a 15 fps (`mod_data/camera.conf`). La de serie dependía de la pantalla Stock.
+- **Boquilla 0,6**: pasa la prueba a 240 °C con ventilador al 100 %. PID: Kp 30.812, Ki 3.950, Kd 60.083. `nozzle_diameter: 0.600`.
+- **Malla `auto` con boquilla 0,6** a 60 °C: 5x5, desnivel 0,345 mm, repetibilidad entre muestras < 0,01 mm. La cama está más alta hacia un lado → mejorar con BED_LEVEL_SCREWS_TUNE.
+
+### PID por boquilla (cada boquilla lleva su calentador)
+
+| Boquilla | Estado | Kp | Ki | Kd |
+|---|---|---|---|---|
+| 0,25 | OK | 35.846 | 6.289 | 51.080 |
+| 0,4 | Calentador defectuoso (no aguanta 240 °C con ventilador) | — | — | — |
+| 0,6 | OK (en uso) | 30.812 | 3.950 | 60.083 |
+
+Al cambiar de boquilla: actualizar `nozzle_diameter` y el PID en `printer.cfg`, hacer malla `auto` y revisar Z-offset.
+
 ## Pendiente
 
-1. Pasar a pantalla Guppy (`SET_MOD PARAM="display" VALUE="GUPPY"`). Implica malla con perfil `auto` y Z-offset gestionado desde Klipper (`load_zoffset=1`).
-2. Malla y Z-offset nuevos para la boquilla 0,25.
-3. Perfil de Orca para boquilla 0,25.
+1. Z-offset con la boquilla 0,6 (`load_zoffset=1`).
+2. Volver a probar la boquilla 0,4.
+3. Perfiles de Orca por boquilla.
 4. Calibración mecánica: tornillos de la cama, rotation_distance del extrusor, dimensiones X/Y/Z, skew.
 5. Calibración por filamento: temperatura, flujo, pressure advance, velocidad volumétrica, retracción.
 6. Restringir `trusted_clients` de Moonraker a la red local.
