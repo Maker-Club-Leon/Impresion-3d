@@ -1,6 +1,6 @@
 # Flashforge Adventurer 5M Pro (Maker Club León)
 
-Impresora con firmware Flashforge 3.1.3 + mod **Forge-X 1.4.1** (Klipper + Moonraker).
+Impresora con firmware Flashforge 3.1.3 + mod **Forge-X 1.4.2** (Klipper + Moonraker).
 
 - Interfaz web: http://192.168.10.104 (Mainsail por defecto; Fluidd sigue instalado en `/fluidd/`)
 - API Moonraker: http://192.168.10.104:7125
@@ -63,6 +63,10 @@ Si se recalibra un PID con `PID_CALIBRATE` + `SAVE_CONFIG`, el resultado se escr
 - **Botones de boquilla** (`mod_data/user.cfg` + `mod_data/boquillas/*.cfg`) probados: 0,4 → 0,6 → 0,4 cargan el diámetro y PID correctos.
 - Quitados del bloque `#*#` de `printer.cfg` el PID del extrusor (ahora vive en los ficheros de boquilla) y la malla `auto` de la 0,6 (obsoleta). Copia previa fuera del repo.
 - Grupo de macros **«0. Boquilla»** en Mainsail (solo en reposo). Copia de los grupos en `config/mainsail-macros.json`; los anteriores en `backups/`.
+
+- **Forge-X actualizado 1.4.1-43 → 1.4.2-13** (canal dev, rama main) desde el gestor de actualizaciones de Moonraker. Copia completa previa fuera del repo. Comprobado después: Guppy, Mainsail por defecto, cámara, brillo, KAMP, botones de boquilla (0,4 con su PID) y grupos de Mainsail siguen igual.
+- **OrcaSlicer 2.5.4** instalado en el portátil (antes 2.3.1).
+- Báscula en frío: ~460 en reposo con la cama a 28 °C (la tara se hizo a 65 °C; la lectura sube al enfriarse). Por debajo del aviso.
 
 ## Pendiente
 
