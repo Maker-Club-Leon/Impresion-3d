@@ -48,25 +48,28 @@ Para restaurar un fichero: súbelo desde Mainsail → Machine (editor de config)
 ### Cambiar de boquilla
 
 1. Con la impresora fría y parada, cambiar la boquilla (el calentador y el termistor van dentro de ella).
-2. En `printer.cfg`: poner `nozzle_diameter` y, en el bloque `#*#` del final, `pid_kp`, `pid_ki` y `pid_kd` con los valores de la tabla.
-3. `FIRMWARE_RESTART`.
-4. Malla nueva: `AUTO_FULL_BED_LEVEL EXTRUDER_TEMP=220 BED_TEMP=60 PROFILE=auto` y `SAVE_CONFIG` (o imprimir con `FORCE_LEVELING=1`). Como la cama se palpa con la propia boquilla, la malla absorbe la diferencia de longitud entre boquillas.
+2. Pulsar el botón de su diámetro:
+   - **Mainsail**: grupo **«0. Boquilla»** del panel principal → `BOQUILLA_025`, `BOQUILLA_04` o `BOQUILLA_06`.
+   - **Guppy**: menú de macros (orden alfabético) → `BOQUILLA_…`.
+3. El botón enlaza `mod_data/boquilla_actual.cfg` → `mod_data/boquillas/<diámetro>.cfg` (diámetro + PID) y reinicia Klipper (~20 s). No funciona durante una impresión.
+4. No hace falta malla: con KAMP activado se mide la zona de la pieza en cada impresión, con la boquilla montada y a la temperatura de cama del material.
 5. En Orca, el perfil de impresora del diámetro correcto.
 
-## Estado al cierre (2026-12-21)
+Si se recalibra un PID con `PID_CALIBRATE` + `SAVE_CONFIG`, el resultado se escribe en el bloque `#*#` de `printer.cfg` y manda sobre los ficheros de boquilla: copiar los valores a `mod_data/boquillas/<diámetro>.cfg` y borrar la sección `[extruder]` del bloque `#*#`.
 
-- Montada la boquilla **0,4** con su PID y `nozzle_diameter: 0.400`.
-- La malla `auto` guardada es la de la boquilla **0,6**: rehacerla con la 0,4 antes de imprimir.
-- Pantalla Guppy, Mainsail por defecto, cámara activada.
+## 2026-12-22
 
-## Pendiente (siguiente sesión)
+- **KAMP activado** (`use_kamp = 1`): en cada impresión, `START_PRINT` calienta la cama a la temperatura del material (la que manda Orca) y mide solo la zona de la pieza. Necesita `KAMP_DEFINE_AREA` y «Exclude objects» en Orca.
+- **Botones de boquilla** (`mod_data/user.cfg` + `mod_data/boquillas/*.cfg`) probados: 0,4 → 0,6 → 0,4 cargan el diámetro y PID correctos.
+- Quitados del bloque `#*#` de `printer.cfg` el PID del extrusor (ahora vive en los ficheros de boquilla) y la malla `auto` de la 0,6 (obsoleta). Copia previa fuera del repo.
+- Grupo de macros **«0. Boquilla»** en Mainsail (solo en reposo). Copia de los grupos en `config/mainsail-macros.json`; los anteriores en `backups/`.
 
-1. Malla `auto` con la boquilla 0,4.
+## Pendiente
+
+1. Perfiles de Orca: G-code de inicio con `KAMP_DEFINE_AREA` + `START_PRINT`, «Exclude objects», flavor Klipper, conexión Moonraker, perfiles por boquilla (0,25 / 0,4 / 0,6).
 2. Z-offset: cuadrado de una capa, ajuste en vivo desde Mainsail y `load_zoffset=1`.
-3. Opcional: comando `BOQUILLA D=…` que cambie diámetro y PID automáticamente.
-4. Perfiles de Orca por boquilla (0,25 / 0,4 / 0,6).
-5. Calibración mecánica: tornillos de la cama (desnivel 0,345 mm), rotation_distance del extrusor, dimensiones X/Y/Z, skew.
-6. Calibración por filamento: temperatura, flujo, pressure advance, velocidad volumétrica, retracción.
-7. Restringir `trusted_clients` de Moonraker a la red local.
-8. Reservar en el router la IP 192.168.10.104 para la MAC `48:8f:4c:d8:20:b2`.
-9. Reponer o vigilar la boquilla 0,4 (calentador justo).
+3. Calibración mecánica: tornillos de la cama (desnivel 0,345 mm), rotation_distance del extrusor, dimensiones X/Y/Z, skew.
+4. Calibración por filamento: temperatura, flujo, pressure advance, velocidad volumétrica, retracción.
+5. Restringir `trusted_clients` de Moonraker a la red local.
+6. Reservar en el router la IP 192.168.10.104 para la MAC `48:8f:4c:d8:20:b2`.
+7. Reponer o vigilar la boquilla 0,4 (calentador justo).
