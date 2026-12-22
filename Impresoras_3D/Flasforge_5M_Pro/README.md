@@ -68,6 +68,8 @@ Si se recalibra un PID con `PID_CALIBRATE` + `SAVE_CONFIG`, el resultado se escr
 - **OrcaSlicer 2.5.4** instalado en el portátil (antes 2.3.1).
 - Báscula en frío: ~460 en reposo con la cama a 28 °C (la tara se hizo a 65 °C; la lectura sube al enfriarse). Por debajo del aviso.
 
+- **Ojo al actualizar Forge-X:** la 1.4.2 dejó `printer.cfg` con la config de la pantalla Stock y, al reaplicar la pantalla, arrancó en **Feather** (la pantalla por defecto de la 1.4.2) y sin red hasta reiniciar. Tras cada actualización, comprobar la primera línea de `printer.cfg` y `display` en `variables.cfg`. Se volvió a **Guppy** con `SET_MOD PARAM="display" VALUE="GUPPY"`.
+
 ## Pendiente
 
 1. Perfiles de Orca: G-code de inicio con `KAMP_DEFINE_AREA` + `START_PRINT`, «Exclude objects», flavor Klipper, conexión Moonraker, perfiles por boquilla (0,25 / 0,4 / 0,6).
